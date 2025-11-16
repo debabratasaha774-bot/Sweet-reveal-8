@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sweet Reveal ❤️</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: Poppins, sans-serif;
+        background: #000;
+        color: #fff;
+        text-align: center;
+    }
+
+    .screen {
+        display: none;
+        height: 100vh;
+        width: 100%;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+
+    .active {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    button {
+        padding: 15px 30px;
+        background: #ff004c;
+        border: none;
+        font-size: 20px;
+        border-radius: 8px;
+        margin-top: 20px;
+        color: #fff;
+        cursor: pointer;
+    }
+
+    .lyrics {
+        font-size: 20px;
+        line-height: 35px;
+        padding: 20px;
+        animation: fade 2s ease-in-out;
+    }
+
+    @keyframes fade {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- AUDIO (NO AUTOPLAY) -->
+<audio id="song" loop>
+  <source src="https://raw.githubusercontent.com/debabratasaha774-bot/Dhundhla-audio/main/Dhundhla_128-(PagalWorld).mp3" type="audio/mpeg">
+</audio>
+
+<!-- Screen 1 -->
+<div id="screen1" class="screen active">
+    <h1>Shreya, click this ❤️</h1>
+    <button onclick="playSong(); next(2)">Open</button>
+</div>
+
+<!-- Screen 2 -->
+<div id="screen2" class="screen">
+    <h1>Are you ready? 💕</h1>
+    <button onclick="next(3)">Yes</button>
+</div>
+
+<!-- Screen 3 -->
+<div id="screen3" class="screen">
+    <h1>Dhundhla – Talwinder 🎵</h1>
+
+    <div class="lyrics">
+        Kyun dhundhla sa lag raha<br>
+        Sab kuch mere aage<br>
+        Jaise khoya khoya sa hoon<br>
+        In lamhon ke saaye<br><br>
+
+        Tu nazdeek aaye<br>
+        Dil ye sambhale<br>
+        Tere bina lagta hai sab kuchh adhoora<br><br>
+
+        Aaja dil ke iss kinaare<br>
+        Baithu main bas tujhe pyaare<br>
+        Tu hi meri rooh ka sahaara<br>
+        Tu hi meri raah bechaari…
+    </div>
+</div>
+
+<script>
+function playSong() {
+    let audio = document.getElementById("song");
+    audio.play().then(() => {
+        console.log("Playing!");
+    }).catch(err => {
+        alert("Please tap again to allow audio.");
+    });
+}
+
+function next(num) {
+    document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+    document.getElementById("screen" + num).classList.add("active");
+}
+</script>
+
+</body>
+</html>
